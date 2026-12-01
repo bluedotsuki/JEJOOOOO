@@ -82,8 +82,6 @@ footer{font-size:12px;color:var(--muted)}
 .mk.home{z-index:10}
 .mk.home .dot{width:34px;height:34px;font-size:18px;background:#ffd400;border:3px solid #fff;box-shadow:0 0 0 3px #ffd400,0 2px 8px rgba(0,0,0,.4)}
 .far .mk.home .dot{width:22px;height:22px;font-size:12px;border-width:2px}
-.mk.home .lbl,.far .mk.home .lbl{display:block;background:#ffd400;color:#1c1c1c;border-color:#e0b800;font-weight:700}
-.legend .home i{background:#ffd400;box-shadow:0 0 0 2px #e0b800}
 </style>
 <script>try{var m=localStorage.getItem('ut-theme');if(m==='dark'||(!m&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
@@ -214,7 +212,6 @@ footer{font-size:12px;color:var(--muted)}
     var used = CATS.filter(function(c){ return D.places.some(function(p){ return p.category === c; }); });
     used.forEach(function(c){ var b = mk('button','chip'); b.type='button'; var i = mk('i'); i.style.background = color(c); b.append(i, (EMO[c]||'')+' '+c);
       b.onclick = function(){ hidden[c] = !hidden[c]; b.classList.toggle('offc', !!hidden[c]); document.querySelectorAll('.mk[data-cat="'+c+'"]').forEach(function(m){ m.classList.toggle('off', !!hidden[c]); }); }; $('legend').append(b); });
-    var hl = mk('span','chip home'); var hi = mk('i'); hl.append(hi, '🏨 성산마리나호텔'); hl.style.cursor='default'; $('legend').prepend(hl);
     if (!window.KAKAO_KEY) { msg.textContent = '지도 준비 중이에요 (카카오맵 키 연결 전)'; return; }
     var sc = document.createElement('script');
     sc.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + window.KAKAO_KEY + '&libraries=services&autoload=false';
@@ -249,16 +246,8 @@ footer{font-size:12px;color:var(--muted)}
         c.append(b); $('pop').classList.add('on');
       }
       $('popx').onclick = function(){ $('pop').classList.remove('on'); if (sel) sel.classList.remove('sel'); };
-      ps.keywordSearch('성산마리나호텔', function(res, st){
-        var h = st === K.services.Status.OK && res.filter(function(r){ return r.place_name === '성산마리나호텔'; })[0];
-        if (!h) return;
-        var m = mk('div','mk home'); m.append(mk('span','dot','🏨'), mk('span','lbl','성산마리나호텔'));
-        m.onclick = function(){ if (sel) sel.classList.remove('sel'); sel = null;
-          var c = $('popc'); c.replaceChildren(); var b = mk('div','pb');
-          b.append(mk('b',null,'🏨 성산마리나호텔'), mk('span',null,h.road_address_name || h.address_name), link(null,'카카오맵에서 열기 ↗','https://map.kakao.com/?q='+encodeURIComponent('성산마리나호텔')));
-          c.append(b); $('pop').classList.add('on'); };
-        new K.CustomOverlay({ map: map, position: new K.LatLng(+h.y, +h.x), content: m, yAnchor: 0.5, xAnchor: 0.5, zIndex: 10 });
-      });
+      (function(){ var m = mk('div','mk home'); m.append(mk('span','dot','🏨')); m.style.cursor = 'default';
+        new K.CustomOverlay({ map: map, position: new K.LatLng(33.4521043, 126.9145253), content: m, yAnchor: 0.5, xAnchor: 0.5, zIndex: 10 }); })();
       var total = D.places.length, done = 0;
       function finish(){ done++; msg.textContent = done < total ? '장소 표시하는 중… ' + done + '/' + total : '';
         if (done === total) { try { localStorage.setItem('ut-geo-v2', JSON.stringify(cache)); } catch(e) {} if (n) map.setBounds(bounds, 30, 30, 30, 30); } }
