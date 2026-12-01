@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>우도·성산 여행 — 유튜버 브이로그로 짠 5일 코스</title>
+<style>
+:root{--fg:#1c1c1c;--muted:#666;--bg:#fafaf7;--panel:#fff;--line:#e3e1db;--accent:#d9774b}
+html.dark{--fg:#ececec;--muted:#a8a8a8;--bg:#141414;--panel:#1e1e1e;--line:#343434;--accent:#e8916a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:flex;flex-direction:column;gap:36px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-family:Georgia,"Nanum Myeongjo",serif;font-weight:400;font-size:30px;margin:0}
+.sub{color:var(--muted);margin:6px 0 0}
+.toggle{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}
+h2{font-size:19px;font-weight:600;margin:0 0 6px}
+.cap{color:var(--muted);font-size:13px;margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.note{border-left:3px solid var(--accent);padding:8px 12px;font-size:14px;background:var(--panel);border-radius:0 8px 8px 0}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tips p{margin:0}.tips .t{font-weight:600;margin-bottom:4px}.tips a{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+select{font:inherit;font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.day{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day li:last-child{border-bottom:0}
+.time{color:var(--muted);font-size:13px}
+.memo{display:block;color:var(--muted);font-size:13px}
+.shots{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.shot{flex:none;width:180px;color:var(--muted);text-decoration:none;font-size:11px;line-height:1.35}
+.shot img{width:180px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px;background:var(--line)}
+.shot:hover span{color:var(--fg);text-decoration:underline}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.filters .chips{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.place{display:flex;flex-direction:column;gap:6px;padding:0;overflow:hidden}
+.place .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.thumb{position:relative;aspect-ratio:16/9;background:var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb a{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;padding:2px 7px;border-radius:999px;text-decoration:none}
+.thumb.none{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.cat{color:#fff;border-color:transparent}
+.pn{font-weight:600;margin:0}.px{margin:0;font-size:13px}
+.warn{font-size:11px;color:#b5651d}
+.pf{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted);margin-top:auto}
+.pf a{color:var(--fg)}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:64px 1fr 28px;gap:8px;align-items:center;font-size:13px}
+.bar span:first-child{text-align:right;color:var(--muted)}
+.bar i{display:block;height:14px;border-radius:3px}
+.grp{margin-bottom:26px}
+.grp h3{font-size:15px;margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.grp h3 span{color:var(--muted);font-weight:400;font-size:13px}
+.grp h3 a{font-size:12px;color:var(--muted);font-weight:400}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.gal figcaption{font-size:12px;color:var(--muted);margin-top:5px}
+.gal a{color:var(--fg)}
+footer{font-size:12px;color:var(--muted)}
+</style>
+<script>try{var m=localStorage.getItem('ut-theme');if(m==='dark'||(!m&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>우도·성산 여행 — 유튜버 브이로그로 짠 5일 코스</h1>
+      <p class="sub">2024~2026년 여행 브이로그에서 고른 장소 · 숙소는 성산항 앞 · 차량 이동</p>
+    </div>
+    <button class="toggle" id="toggle" type="button" aria-label="라이트/다크 전환"></button>
+  </div>
+
+  <p class="note">블로그 게시 전 미리보기 페이지예요. 사진은 각 유튜버 영상의 한 장면이고, 사진을 누르면 그 장면부터 원본 영상이 재생돼요. 블로그에는 허락해 주신 채널의 장면만 올릴게요.</p>
+
+  <section>
+    <h2>출발 전에 알아둘 것</h2>
+    <div class="tips" id="tips"></div>
+  </section>
+
+  <section>
+    <h2>5일 동선</h2>
+    <p class="cap">Day 1–2 우도, Day 3–5 성산·섭지·종달리·세화</p>
+    <div class="chips" id="dayTabs"></div>
+    <div class="card"><ul class="day" id="day"></ul></div>
+  </section>
+
+  <section>
+    <h2>장소 둘러보기</h2>
+    <p class="cap">사진 왼쪽 아래 ▶를 누르면 그 장면부터 영상이 재생돼요.</p>
+    <div class="filters"><div class="chips" id="areaTabs"></div><select id="cat" aria-label="분류"><option value="">모든 분류</option></select></div>
+    <div class="grid" id="places"></div>
+  </section>
+
+  <section class="card">
+    <h2>분류별 장소 수</h2>
+    <p class="cap">동쪽엔 소품샵·카페가 많고, 헌책방·뜨개방은 거의 없어요.</p>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section id="channels">
+    <h2>채널별 장면 모아보기</h2>
+    <p class="cap">유튜버마다 어떤 장면이 들어가는지 모아 봤어요.</p>
+    <div class="filters"><select id="ch" aria-label="채널"><option value="">모든 채널</option></select></div>
+    <div id="gal"></div>
+  </section>
+
+  <footer>배·주차·책방 영업시간은 2026년 웹 검색 기준이에요. 가기 전에 지도 앱에서 영업 여부를 한 번 더 확인하세요.</footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D = window.TRIP, $ = function(id){return document.getElementById(id)};
+  var CATS = ['볼거리','체험','맛집','카페','간식','소품샵','책방','빈티지','헌책방','뜨개'];
+  var COLORS = ['#3b7dd8','#2a9d8f','#e76f51','#b5838d','#e9a23b','#8e6cc9','#5a8f3e','#c4553a','#6b7f99','#d46a92'];
+  var color = function(c){ return COLORS[Math.max(0, CATS.indexOf(c)) % COLORS.length]; };
+  var mk = function(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var link = function(cls, text, href){ var a = mk('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  var byId = {}; D.places.forEach(function(p){ byId[p.id] = p; });
+  var params = new URLSearchParams(location.search);
+  var S = { day: 'Day 1', area: '', cat: '', ch: params.get('ch') || '' };
+
+  // theme toggle
+  var tg = $('toggle');
+  var label = function(){ tg.textContent = document.documentElement.classList.contains('dark') ? '☀️ 라이트' : '🌙 다크'; };
+  label();
+  tg.onclick = function(){ var d = document.documentElement.classList.toggle('dark'); try{ localStorage.setItem('ut-theme', d ? 'dark' : 'light'); }catch(e){} label(); };
+
+  // tips
+  D.tips.forEach(function(t){ var c = mk('div','card'); c.append(mk('p','t',t.topic), mk('p',null,t.text)); if (t.source) c.append(link(null,'출처',t.source)); $('tips').append(c); });
+
+  // tabs helper
+  function tabs(el, items, key, draw){
+    items.forEach(function(it){ var b = mk('button','chip'+(S[key]===it[0]?' on':''), it[1]); b.type='button';
+      b.onclick = function(){ S[key] = it[0]; [].forEach.call(el.children, function(x){ x.classList.toggle('on', x === b); }); draw(); }; el.append(b); });
+  }
+
+  // days
+  var dayNames = {'Day 1':'우도 동쪽','Day 2':'우도 서쪽','Day 3':'성산','Day 4':'섭지·오조','Day 5':'종달·세화'};
+  tabs($('dayTabs'), Object.keys(dayNames).map(function(k){ return [k, k+' '+dayNames[k]]; }), 'day', drawDay);
+  function drawDay(){
+    var ul = $('day'); ul.replaceChildren();
+    D.days.filter(function(d){ return d.day === S.day; }).sort(function(a,b){ return a.order - b.order; }).forEach(function(d){
+      var li = mk('li'); li.append(mk('span','time',d.time));
+      var box = mk('div'); box.append(mk('span',null,d.stop)); if (d.memo) box.append(mk('span','memo',d.memo));
+      var shots = (d.places||[]).map(function(id){ return byId[id]; }).filter(function(p){ return p && p.img; });
+      if (shots.length){ var s = mk('div','shots'); shots.forEach(function(p){ var a = link('shot',null,p.url); var im = mk('img'); im.src = p.img; im.alt = p.name+' — '+p.channel+' 영상 '+p.cap_label+' 장면'; im.loading='lazy'; a.append(im, mk('span',null,p.name+' · '+p.channel+' ▶ '+p.cap_label)); s.append(a); }); box.append(s); }
+      li.append(box); ul.append(li);
+    });
+  }
+
+  // places
+  var areas = ['우도','성산·섭지','종달리','세화·하도','김녕·월정','제주시·서귀포'];
+  tabs($('areaTabs'), [['','전체']].concat(areas.map(function(a){ return [a,a]; })), 'area', drawPlaces);
+  CATS.forEach(function(c){ $('cat').append(mk('option',null,c)); });
+  $('cat').onchange = function(){ S.cat = this.value; drawPlaces(); };
+  function drawPlaces(){
+    var g = $('places'); g.replaceChildren();
+    var rows = D.places.filter(function(p){ return (!S.area || p.area === S.area) && (!S.cat || p.category === S.cat); });
+    if (!rows.length){ g.append(mk('p','cap','이 조건에 맞는 장소가 없어요.')); return; }
+    rows.forEach(function(p){
+      var c = mk('article','card place');
+      var th = mk('div','thumb');
+      if (p.img){ var im = mk('img'); im.src = p.img; im.alt = p.name+' — '+p.channel+' 영상 '+p.cap_label+' 장면'; im.loading='lazy'; th.append(im, link(null, p.channel+' · ▶ '+p.cap_label, p.url)); }
+      else { th.classList.add('none'); th.textContent = p.url ? '영상 링크만' : '웹 검색으로 찾은 곳'; }
+      c.append(th);
+      var b = mk('div','body'); var tg = mk('div','tags'); var ct = mk('span','tag cat',p.category); ct.style.background = color(p.category); tg.append(ct, mk('span','tag',p.area)); b.append(tg);
+      b.append(mk('p','pn',p.name), mk('p','px',p.note));
+      if (p.check) b.append(mk('span','warn','확인 필요 · '+p.check));
+      var f = mk('div','pf'); f.append(mk('span',null, p.channel ? p.channel+(p.video_date?' · '+p.video_date:'') : '영상 없음')); if (p.url) f.append(link(null,'▶ 영상',p.url)); b.append(f);
+      c.append(b); g.append(c);
+    });
+  }
+
+  // category bars
+  var cnt = {}; D.places.forEach(function(p){ cnt[p.category] = (cnt[p.category]||0)+1; });
+  var arr = Object.keys(cnt).map(function(k){ return [k,cnt[k]]; }).sort(function(a,b){ return b[1]-a[1]; }), mx = arr[0][1];
+  arr.forEach(function(r){ var row = mk('div','bar'); var i = mk('i'); i.style.width = (r[1]/mx*100)+'%'; i.style.background = color(r[0]); var w = mk('div'); w.append(i); row.append(mk('span',null,r[0]), w, mk('span',null,r[1])); $('bars').append(row); });
+
+  // channel gallery
+  var order = [], groups = {};
+  D.places.filter(function(p){ return p.img; }).forEach(function(p){ if (!groups[p.channel]){ groups[p.channel] = []; order.push(p.channel); } groups[p.channel].push(p); });
+  order.forEach(function(ch){ var o = mk('option',null,ch+' ('+groups[ch].length+')'); o.value = ch; $('ch').append(o); });
+  if (S.ch && groups[S.ch]) $('ch').value = S.ch; else S.ch = '';
+  $('ch').onchange = function(){ S.ch = this.value; var u = new URL(location.href); if (S.ch) u.searchParams.set('ch', S.ch); else u.searchParams.delete('ch'); history.replaceState(null,'',u); drawGal(); };
+  function drawGal(){
+    var el = $('gal'); el.replaceChildren();
+    (S.ch ? [S.ch] : order).forEach(function(ch){
+      var box = mk('div','grp'); var h = mk('h3',null,ch); h.append(mk('span',null,'장면 '+groups[ch].length+'개'));
+      var cr = D.creators.filter(function(c){ return c.channel === ch; })[0]; if (cr) h.append(link(null,'채널 영상 보기 ↗',cr.url));
+      box.append(h); var gal = mk('div','gal');
+      groups[ch].forEach(function(p){ var fig = mk('figure'); var a = link(null,null,p.url); var im = mk('img'); im.src = p.img; im.alt = p.name+' 장면'; im.loading='lazy'; a.append(im); fig.append(a); var fc = mk('figcaption'); fc.append(p.name+' · '); fc.append(link(null,'▶ '+p.cap_label,p.url)); fig.append(fc); gal.append(fig); });
+      box.append(gal); el.append(box);
+    });
+  }
+
+  drawDay(); drawPlaces(); drawGal();
+  if (S.ch) document.getElementById('channels').scrollIntoView();
+})();
+</script>
+</body>
+</html>
