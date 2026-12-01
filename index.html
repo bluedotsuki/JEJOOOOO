@@ -222,7 +222,7 @@ footer{font-size:12px;color:var(--muted)}
       var zoomCls = function(){ var lv = map.getLevel(); el.classList.toggle('near', lv <= 5); el.classList.toggle('far', lv >= 9); };
       K.event.addListener(map, 'zoom_changed', zoomCls); zoomCls();
       var ps = new K.services.Places(), cache = {};
-      try { cache = JSON.parse(localStorage.getItem('ut-geo-v1') || '{}'); } catch(e) {}
+      try { cache = JSON.parse(localStorage.getItem('ut-geo-v2') || '{}'); } catch(e) {}
       var inJeju = function(y, x){ return y > 33.1 && y < 33.6 && x > 126.1 && x < 127.0; };
       var bounds = new K.LatLngBounds(), n = 0, sel = null;
       function place(p, y, x){
@@ -244,11 +244,12 @@ footer{font-size:12px;color:var(--muted)}
       $('popx').onclick = function(){ $('pop').classList.remove('on'); if (sel) sel.classList.remove('sel'); };
       var queue = D.places.slice(), missing = [];
       function next(){
-        if (!queue.length) { try { localStorage.setItem('ut-geo-v1', JSON.stringify(cache)); } catch(e) {}
+        if (!queue.length) { try { localStorage.setItem('ut-geo-v2', JSON.stringify(cache)); } catch(e) {}
           if (n) map.setBounds(bounds, 30, 30, 30, 30);
-          msg.textContent = ''; if (missing.length) { msg.textContent = ''; } return; }
+          msg.textContent = ''; return; }
         var p = queue.shift();
         if (cache[p.id]) { place(p, cache[p.id][0], cache[p.id][1]); return next(); }
+        if (p.ll) { place(p, p.ll[0], p.ll[1]); return next(); }
         var qs = p.kq.slice();
         (function tryQ(){
           if (!qs.length) { missing.push(p.name); return setTimeout(next, 60); }
