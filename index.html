@@ -9,34 +9,37 @@
 :root{--fg:#1c1c1c;--muted:#666;--bg:#fafaf7;--panel:#fff;--line:#e3e1db;--accent:#d9774b}
 html.dark{--fg:#ececec;--muted:#a8a8a8;--bg:#141414;--panel:#1e1e1e;--line:#343434;--accent:#e8916a}
 *{box-sizing:border-box}
+html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:flex;flex-direction:column;gap:36px}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-h1{font-family:Georgia,"Nanum Myeongjo",serif;font-weight:400;font-size:30px;margin:0}
+h1{font-family:Georgia,"Nanum Myeongjo",serif;font-weight:400;font-size:clamp(22px,5.5vw,30px);margin:0}
+@media (max-width:600px){.wrap{padding:20px 14px 48px;gap:28px}.day li{grid-template-columns:44px minmax(0,1fr);gap:8px}}
 .sub{color:var(--muted);margin:6px 0 0}
 .toggle{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}
 h2{font-size:19px;font-weight:600;margin:0 0 6px}
 .cap{color:var(--muted);font-size:13px;margin:0 0 14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .note{border-left:3px solid var(--accent);padding:8px 12px;font-size:14px;background:var(--panel);border-radius:0 8px 8px 0}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
 .tips p{margin:0}.tips .t{font-weight:600;margin-bottom:4px}.tips a{font-size:12px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
 .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 select{font:inherit;font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
 .day{list-style:none;margin:0;padding:0}
-.day li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .day li:last-child{border-bottom:0}
+.day li>div{min-width:0}
 .time{color:var(--muted);font-size:13px}
 .memo{display:block;color:var(--muted);font-size:13px}
 .shots{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
-.shot{flex:none;width:180px;color:var(--muted);text-decoration:none;font-size:11px;line-height:1.35}
-.shot img{width:180px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px;background:var(--line)}
+.shot{flex:none;width:150px;color:var(--muted);text-decoration:none;font-size:11px;line-height:1.35}
+.shot img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px;background:var(--line)}
 .shot:hover span{color:var(--fg);text-decoration:underline}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .filters .chips{margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
 .place{display:flex;flex-direction:column;gap:6px;padding:0;overflow:hidden}
 .place .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .thumb{position:relative;aspect-ratio:16/9;background:var(--line)}
@@ -54,15 +57,6 @@ select{font:inherit;font-size:13px;padding:5px 10px;border-radius:8px;border:1px
 .bar{display:grid;grid-template-columns:64px 1fr 28px;gap:8px;align-items:center;font-size:13px}
 .bar span:first-child{text-align:right;color:var(--muted)}
 .bar i{display:block;height:14px;border-radius:3px}
-.grp{margin-bottom:26px}
-.grp h3{font-size:15px;margin:0 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.grp h3 span{color:var(--muted);font-weight:400;font-size:13px}
-.grp h3 a{font-size:12px;color:var(--muted);font-weight:400}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.gal figure{margin:0}
-.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
-.gal figcaption{font-size:12px;color:var(--muted);margin-top:5px}
-.gal a{color:var(--fg)}
 footer{font-size:12px;color:var(--muted)}
 </style>
 <script>try{var m=localStorage.getItem('ut-theme');if(m==='dark'||(!m&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
@@ -104,12 +98,6 @@ footer{font-size:12px;color:var(--muted)}
     <div class="bars" id="bars"></div>
   </section>
 
-  <section id="channels">
-    <h2>채널별 장면 모아보기</h2>
-    <p class="cap">유튜버마다 어떤 장면이 들어가는지 모아 봤어요.</p>
-    <div class="filters"><select id="ch" aria-label="채널"><option value="">모든 채널</option></select></div>
-    <div id="gal"></div>
-  </section>
 
   <footer>배·주차·책방 영업시간은 2026년 웹 검색 기준이에요. 가기 전에 지도 앱에서 영업 여부를 한 번 더 확인하세요.</footer>
 </div>
@@ -124,8 +112,7 @@ footer{font-size:12px;color:var(--muted)}
   var mk = function(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var link = function(cls, text, href){ var a = mk('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
   var byId = {}; D.places.forEach(function(p){ byId[p.id] = p; });
-  var params = new URLSearchParams(location.search);
-  var S = { day: 'Day 1', area: '', cat: '', ch: params.get('ch') || '' };
+  var S = { day: 'Day 1', area: '', cat: '' };
 
   // theme toggle
   var tg = $('toggle');
@@ -184,25 +171,7 @@ footer{font-size:12px;color:var(--muted)}
   var arr = Object.keys(cnt).map(function(k){ return [k,cnt[k]]; }).sort(function(a,b){ return b[1]-a[1]; }), mx = arr[0][1];
   arr.forEach(function(r){ var row = mk('div','bar'); var i = mk('i'); i.style.width = (r[1]/mx*100)+'%'; i.style.background = color(r[0]); var w = mk('div'); w.append(i); row.append(mk('span',null,r[0]), w, mk('span',null,r[1])); $('bars').append(row); });
 
-  // channel gallery
-  var order = [], groups = {};
-  D.places.filter(function(p){ return p.img; }).forEach(function(p){ if (!groups[p.channel]){ groups[p.channel] = []; order.push(p.channel); } groups[p.channel].push(p); });
-  order.forEach(function(ch){ var o = mk('option',null,ch+' ('+groups[ch].length+')'); o.value = ch; $('ch').append(o); });
-  if (S.ch && groups[S.ch]) $('ch').value = S.ch; else S.ch = '';
-  $('ch').onchange = function(){ S.ch = this.value; var u = new URL(location.href); if (S.ch) u.searchParams.set('ch', S.ch); else u.searchParams.delete('ch'); history.replaceState(null,'',u); drawGal(); };
-  function drawGal(){
-    var el = $('gal'); el.replaceChildren();
-    (S.ch ? [S.ch] : order).forEach(function(ch){
-      var box = mk('div','grp'); var h = mk('h3',null,ch); h.append(mk('span',null,'장면 '+groups[ch].length+'개'));
-      var cr = D.creators.filter(function(c){ return c.channel === ch; })[0]; if (cr) h.append(link(null,'채널 영상 보기 ↗',cr.url));
-      box.append(h); var gal = mk('div','gal');
-      groups[ch].forEach(function(p){ var fig = mk('figure'); var a = link(null,null,p.url); var im = mk('img'); im.src = p.img; im.alt = p.name+' 장면'; im.loading='lazy'; a.append(im); fig.append(a); var fc = mk('figcaption'); fc.append(p.name+' · '); fc.append(link(null,'▶ '+p.cap_label,p.url)); fig.append(fc); gal.append(fig); });
-      box.append(gal); el.append(box);
-    });
-  }
-
-  drawDay(); drawPlaces(); drawGal();
-  if (S.ch) document.getElementById('channels').scrollIntoView();
+  drawDay(); drawPlaces();
 })();
 </script>
 </body>
