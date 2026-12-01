@@ -78,6 +78,7 @@ footer{font-size:12px;color:var(--muted)}
 .pop .pb{padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:4px}
 .pop .pb b{font-size:15px}
 .pop .pb a{color:var(--fg)}
+.pop .pb .src{color:var(--muted);font-size:12px}
 .pop .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:14px}
 .mk.home{z-index:10}
 .mk.home .dot{width:34px;height:34px;font-size:18px;background:#ffd400;border:3px solid #fff;box-shadow:0 0 0 3px #ffd400,0 2px 8px rgba(0,0,0,.4)}
@@ -111,7 +112,7 @@ footer{font-size:12px;color:var(--muted)}
 
   <section>
     <h2>지도로 보기</h2>
-    <p class="cap">확대하면 가게 이름이 보여요. 아이콘을 누르면 영상 장면과 정보가 떠요. 아래 분류를 눌러 켜고 끌 수 있어요.</p>
+    <p class="cap">확대하면 가게 이름이 보여요. 아이콘을 누르면 장면 사진과 정보가 떠요. 아래 분류를 눌러 켜고 끌 수 있어요.</p>
     <div class="legend" id="legend"></div>
     <div class="mapwrap"><div id="map"></div><div id="mapmsg">지도를 불러오는 중…</div>
       <div class="pop" id="pop"><button class="x" id="popx" type="button" aria-label="닫기">✕</button><div id="popc"></div></div></div>
@@ -238,10 +239,10 @@ footer{font-size:12px;color:var(--muted)}
       }
       function show(p){
         var c = $('popc'); c.replaceChildren();
-        if (p.img) { var a = link(null,null,p.url); var im = mk('img'); im.src = p.img; im.alt = p.name+' 장면'; a.append(im); c.append(a); }
+        if (p.img) { var im = mk('img'); im.src = p.img; im.alt = p.name+' 장면'; c.append(im); }
         var b = mk('div','pb'); b.append(mk('b',null,(EMO[p.category]||'')+' '+p.name), mk('span',null,p.category+' · '+p.area), mk('span',null,p.note));
         if (p.check) b.append(mk('span','warn','확인 필요 · '+p.check));
-        if (p.url) b.append(link(null,'▶ '+(p.channel||'영상')+(p.cap_label?' '+p.cap_label:''),p.url));
+        if (p.channel) b.append(mk('span','src','영상: '+p.channel+(p.cap_label?' · '+p.cap_label:'')));
         b.append(link(null,'카카오맵에서 열기 ↗','https://map.kakao.com/?q='+encodeURIComponent(p.kq[0])));
         c.append(b); $('pop').classList.add('on');
       }
